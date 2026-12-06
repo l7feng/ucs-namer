@@ -15,3 +15,7 @@ warn-*.txt
 *_bak-*
 .venv.bak-*
 
+
+# 2026-12-06 仓库治理：可再生成物不入库
+node_modules/
+*.bak
