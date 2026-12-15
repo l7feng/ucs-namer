@@ -1,7 +1,10 @@
-"""Local settings and app-data locations.
+"""Local settings and run-data locations.
 
-The API key is stored in the current user's AppData only. It is never written
-to the repository, logs or project records.
+v0.1.3（2026-12-15）：运行数据统一到 `D:\\Apps\\ucsnamer\\data`（`UCS_NAMER_DATA_DIR` 可覆盖），
+settings.json / journal / logs / ipc.json 全在该目录下；不再写 %APPDATA% 与 %LOCALAPPDATA%。
+
+The API key is stored in that data directory only. It is never written to the
+repository, logs or project records.
 """
 
 from __future__ import annotations
@@ -12,6 +15,7 @@ import tempfile
 from pathlib import Path
 
 APP_NAME = "ucs-namer"
+DEFAULT_DATA_DIR = r"D:\Apps\ucsnamer\data"
 
 DEFAULTS: dict = {
     "base_url": "https://api.deepseek.com/v1",
@@ -30,17 +34,18 @@ DEFAULTS: dict = {
 }
 
 
-def _root(env: str, fallback: Path) -> Path:
-    value = os.environ.get(env)
-    return Path(value) / APP_NAME if value else fallback
+def data_dir() -> Path:
+    """运行数据根目录：UCS_NAMER_DATA_DIR > 默认 D:\\Apps\\ucsnamer\\data。"""
+    value = os.environ.get("UCS_NAMER_DATA_DIR")
+    return Path(value) if value else Path(DEFAULT_DATA_DIR)
 
 
 def app_dir() -> Path:
-    return _root("APPDATA", Path.home() / "AppData" / "Roaming" / APP_NAME)
+    return data_dir()
 
 
 def local_dir() -> Path:
-    return _root("LOCALAPPDATA", Path.home() / "AppData" / "Local" / APP_NAME)
+    return data_dir()
 
 
 def settings_path() -> Path:

@@ -1,5 +1,19 @@
 # 变更记录
 
+## 0.1.4 — 2026-12-15 数据根迁到 `D:\Apps\ucsnamer\data`
+
+- `config.py::DEFAULT_DATA_DIR` 改为 `D:\Apps\ucsnamer\data`（`UCS_NAMER_DATA_DIR` 仍可覆盖整个数据根，单测隔离继续用该变量）；`settings.json`、`journal/`、`logs/`、`ipc.json`、`cli-session.json` 随新根走。
+- 实迁 1 文件 / 0 B（`logs/ucs-namer.log`，空文件），复制后 SHA256 全等；旧 `D:\ucsnamer` 备份后删除。
+- 打包说明文案同步改到新根；版本 `VERSION` / `__init__.py` / `pyproject.toml` → 0.1.4，重打包 `ucs-namer-v0.1.4-onefile`。
+- 修正：`packaging/version_info.txt` 同步 0.1.4（此前仍是 0.1.3，导致包内 exe 的 FileVersion/ProductVersion 显示 0.1.3），重打包 onefile；`packaging/build.py::check_versions` 增加 version_info.txt 校验，防止再次漏改。
+
+## 0.1.3 — 2026-12-15 运行数据统一到 `D:\Apps\ucsnamer\data`
+
+- `config.py` 新增 `DEFAULT_DATA_DIR = D:\Apps\ucsnamer\data`：`settings.json`、`journal/`、`logs/`、`ipc.json`、`cli-session.json`、`mcp-session.json` 全部落在该目录，不再写 `%APPDATA%\ucs-namer` 与 `%LOCALAPPDATA%\ucs-namer`；开发调试可用 `UCS_NAMER_DATA_DIR` 覆盖整个数据根目录。
+- 旧数据已手工迁移：`%LOCALAPPDATA%\ucs-namer\logs\ucs-namer.log`（0 字节）复制到 `D:\Apps\ucsnamer\data\logs\`，`journal\` 目录一并建好；旧目录原本没有 `settings.json`（从未在设置页保存过），因此没有 Key 或偏好需要搬。
+- 打包：单文件版 exe 由 `UCS命名翻译器.exe` 改名为 `UCS Namer.exe`（与 Tools/Exe 交付命名一致），`version_info.txt` 的 FileVersion / ProductVersion 同步 0.1.3。
+- 测试：`tests/conftest.py` 用 `UCS_NAMER_DATA_DIR` 隔离数据目录，`test_settings_dir_isolated` 改断言 app_dir == local_dir == 隔离目录；全量 107 项通过。
+
 ## 0.1.2 — 2026-11-18 新增（三种翻译方式）
 
 - 设置弹窗由「模型设置」改为「翻译设置」，顶部三段卡片选择翻译方式：**API 模型**（OpenAI 兼容接口，术语最灵活，需 Key 与联网）、**本地规则**（只用 UCS 中文词表与文件名英文，纯离线）、**传统 MT**（机器翻译成英文后再按 UCS 归类，免 Key）。切换即改 pill 文案、翻译按钮文案与自检按钮；**非 API 模式下接口/模型/Key 整组隐藏**（不是置灰），「传统 MT」才出现「MT 服务」下拉，「本地规则」只留引擎选择、说明与「自检」。

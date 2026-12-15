@@ -63,13 +63,16 @@ def isolated_appdata(tmp_path, monkeypatch):
     """Keep settings and journals out of the real user profile."""
     appdata = tmp_path / "appdata"
     localappdata = tmp_path / "localappdata"
+    data = tmp_path / "ucsnamer-data"
     appdata.mkdir()
     localappdata.mkdir()
+    data.mkdir()
     monkeypatch.setenv("APPDATA", str(appdata))
     monkeypatch.setenv("LOCALAPPDATA", str(localappdata))
+    monkeypatch.setenv("UCS_NAMER_DATA_DIR", str(data))
     monkeypatch.setenv("NO_PROXY", "127.0.0.1,localhost")
     monkeypatch.setenv("no_proxy", "127.0.0.1,localhost")
-    return {"appdata": appdata, "localappdata": localappdata}
+    return {"appdata": appdata, "localappdata": localappdata, "data": data}
 
 
 @pytest.fixture

@@ -18,6 +18,8 @@ python -m venv .venv
 
 打包后的 Windows 版本见 `D:/Ai-Files/Tools/Exe/12-UCS Namer/`，双击 `UCS Namer.exe`。
 
+运行数据统一在 `D:/Apps/ucsnamer/data/`（`settings.json`、`journal/`、`logs/`、`ipc.json`），可用 `UCS_NAMER_DATA_DIR` 覆盖。
+
 ## 使用流程
 
 1. 一次拖入多个音效文件夹，或点「选择文件夹」（可多选）「添加文件」。支持 `.wav`、`.mp3`、`.flac`、`.aif`、`.aiff`、`.ogg`；后台递归扫描，按文件夹给出新增数量与重复跳过统计，不改动素材。
@@ -26,7 +28,7 @@ python -m venv .venv
 4. 在预览表里核对、筛选、逐条修改；低置信度与缺失项会明确标出。文件名已以合法 CatID 开头时会锁定原分类。
 5. 勾选表格最左「选中」列后，用批量工具条统一设字段、查找替换、批量启停、按文件夹套用；行末图标可查看元数据与前后对比。
 6. 点「执行改名与写元数据」先做全量预检（目标重名、路径过长、不可写 WAV 都会拦截），确认后执行。
-7. 执行完点「执行后回看元数据」检查本批实际写入了什么；需要回退时点「撤销上一批」。批次日志保存在 `%LOCALAPPDATA%/ucs-namer/journal/`。
+7. 执行完点「执行后回看元数据」检查本批实际写入了什么；需要回退时点「撤销上一批」。批次日志保存在 `D:/Apps/ucsnamer/data/journal/`。
 
 非 WAV 文件只改名、不写元数据；`RF64` 拒绝写元数据，改名仍可执行并提示。
 
@@ -97,7 +99,7 @@ ucs-namer-cmd.exe replace --all --field fx_name --find Rain --replace RainHeavy
 
 ## 安全与隐私
 
-- API Key 只保存在 `%APPDATA%/ucs-namer/settings.json`，不写入仓库、日志或项目记录；日志只记录是否已配置。
+- API Key 只保存在 `D:/Apps/ucsnamer/data/settings.json`，不写入仓库、日志或项目记录；日志只记录是否已配置。
 - **本地规则**方式零网络访问：只用内置 UCS 中文词表与文件名本身。
 - **传统 MT**只把文件名（去扩展名与编号）送到所选服务（Google 免费接口或本机 Argos），不发文件夹、不发音频；文件名里没有中文时直接走本地规则，不消耗翻译额度。
 - **API 模型**只发送原文件名、父文件夹名、Creator/Source 与候选分类，不上传音频。
@@ -125,7 +127,7 @@ ucs-namer-cmd.exe replace --all --field fx_name --find Rain --replace RainHeavy
 - 大模型可能给出不合适的分类或英文表达，预览表是最后闸门；置信度低时应人工复核。
 - 非 WAV 格式不写元数据；如需跨格式写入需另立阶段。
 - 自带元数据的保留 / 覆盖策略待裁决；本次版本只做显示与提醒，未改动写入逻辑。
-- IPC 只监听本机回环，token 落在 `%LOCALAPPDATA%/ucs-namer/ipc.json`，信任边界等同本机用户；不要在多用户共用机器上把该目录设为全局可读。
+- IPC 只监听本机回环，token 落在 `D:/Apps/ucsnamer/data/ipc.json`，信任边界等同本机用户；不要在多用户共用机器上把该目录设为全局可读。
 - MCP 是独立进程，界面关掉时它自己跑一份清单；重启 MCP 进程后靠 `mcp-session.json` 恢复，不保证与界面最后一次状态一致。
 - 独立元数据窗口依赖 pywebview 运行时创建窗口；若被环境拦截，页面内查看窗口仍可用。
 - 运行需要 Microsoft Edge WebView2 运行时（Windows 10/11 通常已自带）。

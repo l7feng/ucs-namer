@@ -50,6 +50,8 @@ ucs-namer/
 
 设置与运行数据：
 
-- `%APPDATA%/ucs-namer/settings.json`：API 地址、模型、密钥、Creator/Source、批大小等。
-- `%LOCALAPPDATA%/ucs-namer/journal/`：每批 JSON，含旧/新路径与原始 `bext`/`iXML`。
-- `%LOCALAPPDATA%/ucs-namer/logs/ucs-namer.log`：运行日志，不含密钥。
+- `D:/Apps/ucsnamer/data/settings.json`：API 地址、模型、密钥、Creator/Source、批大小等。
+- `D:/Apps/ucsnamer/data/journal/`：每批 JSON，含旧/新路径与原始 `bext`/`iXML`。
+- `D:/Apps/ucsnamer/data/logs/ucs-namer.log`：运行日志，不含密钥。
+
+以上路径可用环境变量 `UCS_NAMER_DATA_DIR` 整体改到别处。

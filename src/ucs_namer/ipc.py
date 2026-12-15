@@ -1,7 +1,7 @@
 """Loopback IPC so the CLI and the MCP server can drive the running GUI.
 
 The GUI process owns the only `rows` list and journal; everything else forwards.
-Endpoint details (port + token) live in `%LOCALAPPDATA%\\ucs-namer\\ipc.json`.
+Endpoint details (port + token) live in `D:/Apps/ucsnamer/data/ipc.json`.
 See docs/adr/0004 for why the state was not duplicated.
 """
 

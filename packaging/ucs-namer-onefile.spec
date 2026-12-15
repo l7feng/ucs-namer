@@ -29,7 +29,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name="UCS命名翻译器",
+    name="UCS Namer",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

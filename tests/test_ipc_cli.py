@@ -249,5 +249,5 @@ def test_cli_help_exits_cleanly(command, capsys):
     assert "ucs-namer-cli" in capsys.readouterr().out
 
 
-def test_settings_dir_isolated():
-    assert str(config.local_dir()).endswith("ucs-namer")
+def test_settings_dir_isolated(isolated_appdata):
+    assert config.local_dir() == config.app_dir() == isolated_appdata["data"]

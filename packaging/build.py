@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-EXE_NAME = "UCS命名翻译器.exe"
+EXE_NAME = "UCS Namer.exe"
 CMD_EXE_NAME = "ucs-namer-cmd.exe"
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 VERSION_DIR = f"ucs-namer-v{VERSION}"
@@ -40,6 +40,18 @@ def check_versions() -> None:
     project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     if f'version = "{VERSION}"' not in project:
         fail(f"VERSION ({VERSION}) 与 pyproject.toml 不一致")
+    version_info = (ROOT / "packaging" / "version_info.txt").read_text(encoding="utf-8")
+    parts = VERSION.split(".")
+    tuple_version = ", ".join(parts + ["0"] * (4 - len(parts)))
+    expected = [
+        f"filevers=({tuple_version})",
+        f"prodvers=({tuple_version})",
+        f"StringStruct('FileVersion', '{VERSION}')",
+        f"StringStruct('ProductVersion', '{VERSION}')",
+    ]
+    for item in expected:
+        if item not in version_info:
+            fail(f"VERSION ({VERSION}) 与 packaging/version_info.txt 不一致，缺少：{item}")
 
 
 def sha256(path: Path) -> str:
@@ -192,12 +204,12 @@ def write_notice(out_root: Path, folders: list[Path], inplace: bool = False) -> 
         "",
         "## 首次使用",
         "",
-        "1. 双击 `UCS命名翻译器.exe`。",
+        "1. 双击 `UCS Namer.exe`。",
         "2. 在「设置」填写 OpenAI 兼容的 API 地址、模型与 Key，点「测试连接」。",
         "3. 拖入音效文件或文件夹，点「在线翻译并生成 UCS 名」，核对预览后执行。",
         "",
-        "API Key 只写入 `%APPDATA%/ucs-namer/settings.json`；批次日志与撤销数据在 `%LOCALAPPDATA%/ucs-namer/`。",
-        "命令行模式的状态文件在 `%LOCALAPPDATA%/ucs-namer/cli-session.json`，MCP 模式在 `mcp-session.json`。",
+        "API Key 只写入 `D:/Apps/ucsnamer/data/settings.json`；批次日志与撤销数据在 `D:/Apps/ucsnamer/data/`（journal / logs）。",
+        "命令行模式的状态文件在 `D:/Apps/ucsnamer/data/cli-session.json`，MCP 模式在 `mcp-session.json`；可用 `UCS_NAMER_DATA_DIR` 覆盖数据根目录。",
         "",
         "## 完整性校验",
         "",
