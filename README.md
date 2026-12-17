@@ -16,7 +16,7 @@ python -m venv .venv
 .venv/Scripts/ucs-namer
 ```
 
-打包后的 Windows 版本见 `D:/Ai-Files/Tools/Exe/12-UCS Namer/`，双击 `UCS Namer.exe`。
+打包后的 Windows 版本见 `D:/Apps/ucsnamer/app/`，双击 `UCS Namer.exe`。
 
 运行数据统一在 `D:/Apps/ucsnamer/data/`（`settings.json`、`journal/`、`logs/`、`ipc.json`），可用 `UCS_NAMER_DATA_DIR` 覆盖。
 
@@ -86,7 +86,7 @@ ucs-namer-cmd.exe replace --all --field fx_name --find Rain --replace RainHeavy
 {
   "mcpServers": {
     "ucs-namer": {
-      "command": "D:/Ai-Files/Tools/Exe/12-UCS Namer/ucs-namer-cmd-v0.1.0/ucs-namer-cmd.exe",
+      "command": "D:/Apps/ucsnamer/app/ucs-namer-cmd.exe",
       "args": ["mcp"]
     }
   }
@@ -113,7 +113,7 @@ ucs-namer-cmd.exe replace --all --field fx_name --find Rain --replace RainHeavy
 .venv/Scripts/python packaging/build.py --onedir      # 目录版
 .venv/Scripts/python packaging/build.py --onefile     # 单文件版
 .venv/Scripts/python packaging/build.py --cmd         # 命令行 / MCP 版
-.venv/Scripts/python packaging/build.py --all --inplace --out "D:/Ai-Files/Tools/Exe/12-UCS Namer"   # 就地更新 exe，旧版自动留底
+.venv/Scripts/python packaging/build.py --all --inplace --out "D:/Apps/ucsnamer/app"   # 就地更新 exe，旧版自动留底
 ```
 
 结构说明见 [STRUCTURE.md](STRUCTURE.md)，变更见 [CHANGELOG.md](CHANGELOG.md)，设计取舍见 `docs/adr/`。
